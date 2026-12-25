@@ -135,13 +135,16 @@
     let viewMonth = current.getMonth();
         const uid = tg?.initDataUnsafe?.user?.id || 'local';
     const keyName = 'salah_log_' + uid;
-    let data = {};
+        let data = {};
 
     function save() {
       const str = JSON.stringify(data);
       if (tg?.isVersionAtLeast?.('6.9') && tg?.CloudStorage) {
         tg.CloudStorage.setItem(keyName, str);
       } else {
+        localStorage.setItem(keyName, str);
+      }
+    }
 
     function initData() {
       if (tg?.isVersionAtLeast?.('6.9') && tg?.CloudStorage) {
@@ -153,9 +156,6 @@
         data = JSON.parse(localStorage.getItem(keyName) || '{}');
         render();
       }
-    }
-
-      localStorage.setItem('namaz_tracker_v1', JSON.stringify(data));
     }
 
     function changeMonth(delta) {
