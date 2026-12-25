@@ -133,9 +133,31 @@
     let current = new Date();
     let viewYear = current.getFullYear();
     let viewMonth = current.getMonth();
-    let data = JSON.parse(localStorage.getItem('namaz_tracker_v1') || '{}');
+        const uid = tg?.initDataUnsafe?.user?.id || 'local';
+    const keyName = 'salah_log_' + uid;
+    let data = {};
 
     function save() {
+      const str = JSON.stringify(data);
+      if (tg?.isVersionAtLeast?.('6.9') && tg?.CloudStorage) {
+        tg.CloudStorage.setItem(keyName, str);
+      } else {
+        localStorage.setItem(keyName, str);
+      }
+    }
+
+    function initData() {
+      if (tg?.isVersionAtLeast?.('6.9') && tg?.CloudStorage) {
+        tg.CloudStorage.getItem(keyName, (err, res) => {
+          if (!err && res) data = JSON.parse(res);
+          render();
+        });
+      } else {
+        data = JSON.parse(localStorage.getItem(keyName) || '{}');
+        render();
+      }
+    }
+
       localStorage.setItem('namaz_tracker_v1', JSON.stringify(data));
     }
 
