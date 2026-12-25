@@ -160,7 +160,7 @@
       list.innerHTML = '';
 
       const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-      const counts =;
+      const counts = [0, 0, 0, 0, 0];
 
       for (let d = 1; d <= daysInMonth; d++) {
         const isToday = d === current.getDate() && viewMonth === current.getMonth() && viewYear === current.getFullYear();
