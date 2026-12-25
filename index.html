@@ -142,9 +142,6 @@
       if (tg?.isVersionAtLeast?.('6.9') && tg?.CloudStorage) {
         tg.CloudStorage.setItem(keyName, str);
       } else {
-        localStorage.setItem(keyName, str);
-      }
-    }
 
     function initData() {
       if (tg?.isVersionAtLeast?.('6.9') && tg?.CloudStorage) {
